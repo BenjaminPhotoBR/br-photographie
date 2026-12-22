@@ -28,13 +28,15 @@
 
     /* Header & Navigation */
     header {
-      min-height: 78vh;
+      min-height: 76vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 24px 6%;
-      background: linear-gradient(to bottom, rgba(23, 32, 29, 0.6), rgba(23, 32, 29, 0.95)),
-                  url('photo1.jpg') center/cover no-repeat;
+      background: linear-gradient(to bottom, rgba(23, 32, 29, 0.65), rgba(23, 32, 29, 0.96)),
+                  #17201d;
+      background-size: cover;
+      background-position: center;
     }
 
     nav {
@@ -157,18 +159,50 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
     }
 
-    .gallery img {
+    .thumb {
+      position: relative;
       width: 100%;
       height: 230px;
+      background: #141c19;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.3s ease;
     }
 
-    .gallery figure:hover img {
+    .gallery figure:hover .thumb img {
       transform: scale(1.04);
+    }
+
+    .thumb.is-broken img {
+      display: none;
+    }
+
+    .thumb-fallback {
+      display: none;
+      position: inset;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .thumb.is-broken .thumb-fallback {
+      display: flex;
     }
 
     .gallery figcaption {
@@ -203,11 +237,32 @@
       font-size: 0.85rem;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
   </style>
 </head>
 <body>
 
-  <header>
+  <header id="hero-header">
     <nav>
       <div class="logo">B.R Photographie</div>
       <div class="links">
@@ -230,33 +285,54 @@
       <h2>Galerie</h2>
       <p class="section-subtitle">Une sélection de mes clichés récents.</p>
 
-      <div class="gallery">
+      <div class="gallery" id="gallery-grid">
         <figure>
-          <img src="photo1.jpg" alt="Champs et montagnes au coucher du soleil">
+          <div class="thumb" data-photo="photo1">
+            <img alt="Champs et montagnes au coucher du soleil">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo1</code> sur GitHub</div>
+          </div>
           <figcaption>Lumière dorée sur les champs et les montagnes</figcaption>
         </figure>
         <figure>
-          <img src="photo2.jpg" alt="Paysage alpin et champs fauchés">
+          <div class="thumb" data-photo="photo2">
+            <img alt="Paysage alpin et champs fauchés">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo2</code> sur GitHub</div>
+          </div>
           <figcaption>Vue aérienne sur la vallée</figcaption>
         </figure>
         <figure>
-          <img src="photo3.jpg" alt="Vue sur les montagnes depuis une terrasse en bois">
+          <div class="thumb" data-photo="photo3">
+            <img alt="Vue sur les montagnes depuis une terrasse en bois">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo3</code> sur GitHub</div>
+          </div>
           <figcaption>Douceur de fin de journée face aux sommets</figcaption>
         </figure>
         <figure>
-          <img src="photo4.jpg" alt="Arc-en-ciel au-dessus d'un champ jaune et des montagnes">
+          <div class="thumb" data-photo="photo4">
+            <img alt="Arc-en-ciel au-dessus d'un champ jaune et des montagnes">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo4</code> sur GitHub</div>
+          </div>
           <figcaption>Arc-en-ciel après l’averse</figcaption>
         </figure>
         <figure>
-          <img src="photo5.jpg" alt="Champ de colza devant la montagne">
+          <div class="thumb" data-photo="photo5">
+            <img alt="Champ de colza devant la montagne">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo5</code> sur GitHub</div>
+          </div>
           <figcaption>Printemps face aux sommets</figcaption>
         </figure>
         <figure>
-          <img src="photo6.jpg" alt="Lac de montagne et sommets enneigés">
+          <div class="thumb" data-photo="photo6">
+            <img alt="Lac de montagne et sommets enneigés">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo6</code> sur GitHub</div>
+          </div>
           <figcaption>Reflets alpins et cimes enneigées</figcaption>
         </figure>
         <figure>
-          <img src="photo7.jpg" alt="Paysage de montagne en noir et blanc">
+          <div class="thumb" data-photo="photo7">
+            <img alt="Paysage de montagne en noir et blanc">
+            <div class="thumb-fallback">Image introuvable : vérifie <code>photo7</code> sur GitHub</div>
+          </div>
           <figcaption>Contraste et nuages en noir et blanc</figcaption>
         </figure>
       </div>
@@ -287,5 +363,51 @@
     © 2026 B.R Photographie — Tous droits réservés.
   </footer>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" alt="">
+  </div>
+
+  <script>
+    const extensions = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+    const thumbs = document.querySelectorAll('.thumb[data-photo]');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const header = document.getElementById('hero-header');
+
+    thumbs.forEach((thumb, index) => {
+      const base = thumb.dataset.photo;
+      const img = thumb.querySelector('img');
+      let attempt = 0;
+
+      function tryNext() {
+        if (attempt >= extensions.length) {
+          thumb.classList.add('is-broken');
+          return;
+        }
+        const candidate = `${base}${extensions[attempt++]}`;
+        img.src = candidate;
+      }
+
+      img.addEventListener('error', tryNext);
+      img.addEventListener('load', () => {
+        thumb.classList.remove('is-broken');
+        if (index === 0) {
+          header.style.backgroundImage =
+            `linear-gradient(to bottom, rgba(23, 32, 29, 0.65), rgba(23, 32, 29, 0.96)), url('${img.currentSrc || img.src}')`;
+        }
+        thumb.addEventListener('click', () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+
+      tryNext();
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+  </script>
 </body>
 </html>
