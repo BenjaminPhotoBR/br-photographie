@@ -2,83 +2,290 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="B.R Photographie – paysages, montagnes, nature et photographie par drone en Suisse.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="B.R Photographie - Photographe de paysages et drone passionné depuis 2025.">
   <title>B.R Photographie</title>
   <style>
-    :root { --bg:#17201d; --panel:#202b27; --cream:#f4f0e7; --muted:#c4c8bf; --gold:#c9a96e; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--cream); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
-    a { color:inherit; }
-    header { min-height:78vh; display:flex; flex-direction:column; justify-content:space-between; padding:28px 7vw 64px; background:linear-gradient(90deg,rgba(10,18,15,.82),rgba(10,18,15,.2)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=85') center/cover; }
-    nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .logo { font-size:1.15rem; letter-spacing:.16em; font-weight:bold; }
-    nav a { text-decoration:none; margin-left:22px; font-size:.92rem; }
-    .hero { max-width:720px; margin-top:90px; }
-    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; }
-    h1 { font-family:Georgia,serif; font-size:clamp(3rem,8vw,6.5rem); line-height:1.03; font-weight:400; margin:16px 0; }
-    .hero p { max-width:540px; color:#eee9df; font-size:1.12rem; }
-    .button { display:inline-block; margin-top:20px; padding:12px 22px; border:1px solid var(--gold); color:var(--cream); text-decoration:none; letter-spacing:.04em; }
-    main { max-width:1160px; margin:auto; padding:76px 7vw; }
-    section { margin-bottom:84px; }
-    .section-label { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; }
-    h2 { font-family:Georgia,serif; font-size:clamp(2rem,4vw,3.4rem); font-weight:400; margin:8px 0 26px; }
-    .intro { color:var(--muted); max-width:690px; }
-    .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:32px; }
-    .photo { min-height:280px; position:relative; overflow:hidden; background:#34413b; }
-    .photo img { width:100%; height:100%; min-height:280px; object-fit:cover; display:block; transition:transform .5s; }
-    .photo:hover img { transform:scale(1.04); }
-    .photo span { position:absolute; left:20px; bottom:16px; text-shadow:0 2px 12px #000; font-size:1.2rem; }
-    .about { background:var(--panel); padding:34px; border-left:2px solid var(--gold); }
-    .about p { color:var(--muted); max-width:760px; }
-    .contact { text-align:center; padding:50px 20px; border:1px solid #59645d; }
-    .contact p { color:var(--muted); }
-    footer { padding:26px 7vw; color:var(--muted); border-top:1px solid #39443e; text-align:center; font-size:.85rem; }
-    @media(max-width:650px) { nav { align-items:flex-start; flex-direction:column; } nav a { margin:0 16px 0 0; } .gallery { grid-template-columns:1fr; } header { min-height:72vh; } main { padding-top:55px; } }
+    :root {
+      --bg: #17201d;
+      --panel: #1f2b27;
+      --text: #f3f1ea;
+      --muted: #b8c0bc;
+      --gold: #d4af37;
+      --border: rgba(212, 175, 55, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+
+    /* Header & Navigation */
+    header {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 6%;
+      background: linear-gradient(to bottom, rgba(23, 32, 29, 0.6), rgba(23, 32, 29, 0.95)),
+                  url('photo1.jpg') center/cover no-repeat;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    nav .links {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      max-width: 720px;
+      margin: auto 0;
+      padding: 60px 0 40px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 580px;
+      margin: 0 0 28px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 26px;
+      background: var(--gold);
+      color: #111614;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .button:hover { opacity: 0.88; }
+
+    /* Sections */
+    section {
+      padding: 72px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      color: var(--gold);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin: 0 0 36px;
+    }
+
+    /* À propos */
+    .about-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      max-width: 820px;
+    }
+
+    .about-box p {
+      margin: 0 0 16px;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .about-box p:last-child { margin-bottom: 0; }
+
+    /* Galerie */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      background: var(--panel);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery figure:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery figcaption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contact & Footer */
+    .contact-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .email-link {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .email-link:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 28px 6%;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
   </style>
 </head>
 <body>
-  <header id="accueil">
+
+  <header>
     <nav>
-      <div class="logo">B.R PHOTOGRAPHIE</div>
-      <div><a href="#galerie">Galerie</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></div>
+      <div class="logo">B.R Photographie</div>
+      <div class="links">
+        <a href="#galerie">Galerie</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+      </div>
     </nav>
+
     <div class="hero">
-      <div class="eyebrow">Photographie · Suisse</div>
-      <h1>La beauté du monde, vue autrement.</h1>
-      <p>Des paysages de la Gruyère aux sommets des montagnes, je partage ma passion pour la photographie et les belles lumières.</p>
-      <a class="button" href="#galerie">Découvrir les photos</a>
+      <div class="eyebrow">Paysages • Nature • Drone</div>
+      <h1>Capturer la beauté de l’instant.</h1>
+      <p>Des prises de vue authentiques entre montagnes, champs et lumières naturelles.</p>
+      <a href="#galerie" class="button">Voir mes photos</a>
     </div>
   </header>
+
   <main>
     <section id="galerie">
-      <div class="section-label">Quelques univers</div>
-      <h2>La galerie</h2>
-      <p class="intro">Une sélection de paysages, de montagnes, de nature et de photographies réalisées par drone. Les images ci-dessous sont provisoires : elles pourront être remplacées par tes propres photos.</p>
+      <h2>Galerie</h2>
+      <p class="section-subtitle">Une sélection de mes clichés récents.</p>
+
       <div class="gallery">
-        <div class="photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Paysage de montagne"><span>Paysages</span></div>
-        <div class="photo"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Montagnes"><span>Montagnes</span></div>
-        <div class="photo"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85" alt="Nature"><span>Nature</span></div>
-        <div class="photo"><img src="https://images.unsplash.com/photo-1506947411487-a56738267384?auto=format&fit=crop&w=1200&q=85" alt="Vue aérienne"><span>Photographie par drone</span></div>
+        <figure>
+          <img src="photo1.jpg" alt="Champs et montagnes au coucher du soleil">
+          <figcaption>Lumière dorée sur les champs et les montagnes</figcaption>
+        </figure>
+        <figure>
+          <img src="photo2.jpg" alt="Paysage alpin et champs fauchés">
+          <figcaption>Vue aérienne sur la vallée</figcaption>
+        </figure>
+        <figure>
+          <img src="photo3.jpg" alt="Vue sur les montagnes depuis une terrasse en bois">
+          <figcaption>Douceur de fin de journée face aux sommets</figcaption>
+        </figure>
+        <figure>
+          <img src="photo4.jpg" alt="Arc-en-ciel au-dessus d'un champ jaune et des montagnes">
+          <figcaption>Arc-en-ciel après l’averse</figcaption>
+        </figure>
+        <figure>
+          <img src="photo5.jpg" alt="Champ de colza devant la montagne">
+          <figcaption>Printemps face aux sommets</figcaption>
+        </figure>
+        <figure>
+          <img src="photo6.jpg" alt="Lac de montagne et sommets enneigés">
+          <figcaption>Reflets alpins et cimes enneigées</figcaption>
+        </figure>
+        <figure>
+          <img src="photo7.jpg" alt="Paysage de montagne en noir et blanc">
+          <figcaption>Contraste et nuages en noir et blanc</figcaption>
+        </figure>
       </div>
     </section>
+
     <section id="apropos">
-      <div class="section-label">Derrière l'objectif</div>
       <h2>À propos</h2>
-      <div class="about">
-        <p>Bienvenue chez B.R Photographie. Passionné par les paysages, les montagnes et la photographie, j'aime capturer les endroits qui méritent qu'on prenne le temps de les regarder. À travers mes photos, je souhaite partager ma vision de la nature et de notre belle région.</p>
+      <div class="about-box">
+        <p>
+          Je suis un jeune homme passionné par la photographie depuis 2025. Ce qui a commencé par l’envie de garder une trace des beaux paysages qui m’entourent est très vite devenu une vraie passion.
+        </p>
+        <p>
+          Aujourd’hui, j’ai décidé de me mettre à mon compte pour partager mon regard, continuer à apprendre sur le terrain et proposer des clichés authentiques — que ce soit au sol ou vu du ciel.
+        </p>
       </div>
     </section>
-    <section id="contact" class="contact">
-      <div class="section-label">Restons en contact</div>
-      <h2>Une question ou un projet ?</h2>
-      <p>Retrouve-moi par e-mail ou sur Instagram.</p>
-      <!-- Remplace les coordonnées ci-dessous avant publication. -->
-      <a class="button" href="mailto:TON-EMAIL@EXEMPLE.CH">M’écrire un e-mail</a>
-      <a class="button" href="https://www.instagram.com/TON_COMPTE/" target="_blank" rel="noopener">Instagram</a>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-card">
+        <p>Une question, un projet photo ou une demande de renseignement ? N’hésite pas à m’écrire :</p>
+        <a class="email-link" href="mailto:B.r_photographie@icloud.com">B.r_photographie@icloud.com</a>
+      </div>
     </section>
   </main>
-  <footer>© 2026 B.R Photographie · Tous droits réservés</footer>
+
+  <footer>
+    © 2026 B.R Photographie — Tous droits réservés.
+  </footer>
+
 </body>
 </html>
